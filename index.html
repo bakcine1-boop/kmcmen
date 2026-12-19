@@ -18,9 +18,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://kmcmen.churchhistory.kr/img/og_share.jpg">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Song+Myung&family=Noto+Serif+KR:wght@300;400;600&display=swap">
-<link rel="stylesheet" href="css/style.css?v=1">
-<link rel="stylesheet" href="css/kmcmen.css?v=5">
+<link rel="preload" href="fonts/SongMyung-sub.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/kmcmen.css?v=6">
 </head>
 <body>
 <div class="progress" aria-hidden="true"></div>
@@ -36,7 +35,7 @@
         <li><a href="#presidents">역대 회장</a></li>
         <li><a href="#chron">기록</a></li>
         <li><a href="#media">영상</a></li>
-        <li><a href="#quiz">다섯 문제</a></li>
+        <li><a href="#quiz">말씀 짝</a></li>
       </ul>
     </nav>
     <button class="menu-btn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="sheet"><span></span><span></span></button>
@@ -53,7 +52,7 @@
     <li><a href="#chron">열 해의 기록</a></li>
     <li><a href="#work">오늘의 사업</a></li>
     <li><a href="#media">영상으로 남은 회기</a></li>
-    <li><a href="#quiz">다섯 문제</a></li>
+    <li><a href="#quiz">회기의 말씀 짝 맞추기</a></li>
     <li><a href="#next">다음 2년</a></li>
   </ol>
   <p>기독교대한감리회 남선교회전국연합회 · 기록 페이지 시안</p>
@@ -87,8 +86,8 @@
       <p class="rv d2">이 페이지는 교단 자료, 교계 기사, 공개 영상으로 연합회의 이름과 수련회, 역대 회장, 기도와 선교를 정리한 기록 시안입니다. 연도와 숫자는 연합회 자료와 대조한 뒤 확정합니다.</p>
     </div>
     <figure class="portrait banner-fig rv d1">
-      <img src="img/banner.webp" alt="연합회기를 힘차게 흔드는 박재혁 회장" loading="lazy">
-      <figcaption>제36대 회장 이·취임 감사예배에서 연합회기를 흔드는 박재혁 회장 · 2025. 5. 19. 원주삼천교회 · 웨슬리안타임즈</figcaption>
+      <img src="img/open_proc48.webp" alt="제48회 개회예배, 무대 양옆에 연회 깃발이 늘어서고 순서자들이 강단 앞에 선 장면을 객석 뒤에서 본 모습" loading="lazy">
+      <figcaption>제48회 개회예배, 깃발과 순서자 입장이 끝난 직후 · 2026. 11. 26. 평창 · 헵시바멀티미디어 실황 화면</figcaption>
     </figure>
   </div>
   <div class="wrap">
@@ -143,7 +142,7 @@
       <figure class="g-c rv d2"><img src="img/praise48.webp" alt="무대에 나란히 서서 찬양하는 연회연합회 회장단" loading="lazy"><figcaption>무대에 선 회장단 · 실황 화면</figcaption></figure>
       <figure class="g-d rv"><img src="img/g48_group.webp" alt="제48회 수련회 그랜드홀에서 함께 선 참석자들, 먼 거리 전경" loading="lazy"><figcaption>개회예배 뒤 기념 촬영 · 기독교대한감리회</figcaption></figure>
       <figure class="g-e rv d1"><img src="img/hall48.webp" alt="객석 뒤편에서 바라본 그랜드홀 무대와 대형 화면" loading="lazy"><figcaption>객석 뒤편에서 본 그랜드홀 · 실황 화면</figcaption></figure>
-      <figure class="g-f rv d2"><img src="img/r47.webp" alt="제47회 전국 평신도 영성수련회가 열린 평창 한화리조트 그랜드홀 전경" loading="lazy"><figcaption>제47회 · 2025. 12. · 웨슬리안타임즈</figcaption></figure>
+      <figure class="g-f rv d2"><img src="img/enter48.webp" alt="통로를 따라 강단으로 걸어가는 대회장과 순서자들, 뒷모습" loading="lazy"><figcaption>대회장과 순서자 입장 · 실황 화면</figcaption></figure>
     </div>
     <div class="retreat-grid">
       <figure class="rv"><img src="img/flags.webp" alt="연회 깃발 앞에 선 임원단 전경" loading="lazy"><figcaption>제48회 수련회 연회 깃발 앞 임원단 · 한국기독저널(사진 기독교대한감리회)</figcaption></figure>
@@ -197,8 +196,7 @@
     <p class="kicker rv">365일 기도</p>
     <h2 class="h2 rv d1">하루도 빠지지 않은 기도가<br>연합회를 다시 묶었습니다</h2>
     <div class="prayer-grid">
-      <div class="dots rv" id="prayerDots" aria-label="365개의 점"></div>
-      <p class="dots-cap">점 하나가 하루. 붉은 점은 매주 첫날입니다.</p>
+      <div class="relay rv" aria-hidden="true"><b>365</b><div class="rope" id="relayRope"></div><span>한 해를 쉰두 주로 나눈 눈금. 끊긴 마디 없이 한 줄로 이어졌습니다.</span></div>
       <div class="rv d1">
         <p class="pq">“임기 동안 하루도 빠짐없이 이어온 365일 기도회가 남선교회를 하나로 묶는 원동력이 되었다.”</p>
         <p class="pq-src">박재혁 회장 · 웨슬리안타임즈 2026. 11. 19.</p>
@@ -216,7 +214,7 @@
     <p class="kicker rv">지금의 회장과 임원</p>
     <h2 class="h2 rv d1">홍천의 장로가 맡은 전국 회장</h2>
     <div class="president">
-      <figure class="rv"><img src="img/president.webp" alt="제47회 영성수련회에서 인사말하는 박재혁 회장" loading="lazy"><figcaption>제47회 수련회(2025. 12.)에서 인사말하는 박재혁 회장 · 웨슬리안타임즈</figcaption></figure>
+      <figure class="rv"><img src="img/pres_open48.webp" alt="제48회 수련회 개회를 선언하며 손을 드는 박재혁 대회장" loading="lazy"><figcaption>제48회 수련회 개회선언, 박재혁 대회장 · 2026. 11. 26. · 헵시바멀티미디어 실황 화면</figcaption></figure>
       <div class="rv d1">
         <p class="era">제36대 회장 · 2025. 3. 28. 선출 · 임기 2027년 3월까지</p>
         <h3>박재혁 장로 <small>홍천소망교회</small></h3>
@@ -229,7 +227,7 @@
       </div>
     </div>
     <div class="assembly rv">
-      <figure><img src="img/elect.webp" alt="제36차 정기총회에서 당선증을 들고 선 박재혁 장로와 오수철 직전 회장, 연규철 선거관리위원장" loading="lazy"><figcaption>제36차 정기총회 · 2025. 3. 28. 광림교회 · 웨슬리안타임즈</figcaption></figure>
+      <p class="asm-no" aria-hidden="true">36<small>차 정기총회</small></p>
       <div>
         <p class="era">정기총회 · 2025. 3. 28.</p>
         <h3>단독 후보, 박수로 맡긴 회기</h3>
@@ -259,7 +257,7 @@
       <li class="rv"><time>2025. 5. 19.</time><div><h3>제36대 회장 이·취임 감사예배</h3><p>원주삼천교회. 제35대 오수철 장로가 이임하고 박재혁 장로가 취임했습니다.</p></div><figure><img src="img/inst2025.webp" alt="회장 이·취임 감사예배 현수막 앞에 모인 참석자들, 먼 거리 단체 사진" loading="lazy"><figcaption>감리회 본부 행사갤러리 · 크리스찬뉴스 제공</figcaption></figure></li>
       <li class="rv"><time>2026. 2.</time><div><h3>제3차 임원회 · 영성수련회 평가회</h3><p>제47회 수련회를 평가하고 남은 회기의 일을 나눈 임원회입니다.</p></div><figure><img src="img/eval_group.webp" alt="제3차 임원회 및 영성수련회 평가회 현수막 아래 선 임원들, 먼 거리" loading="lazy"><figcaption>기독교대한감리회 행사갤러리(2026. 2. 28. 게시)</figcaption></figure></li>
       <li class="rv"><time>2026. 3. 23.</time><div><h3>제84기 군종목사 파송식</h3><p>신내교회. 남선교회가 선교차량 구입비를 전달했습니다. <em>웨슬리안타임즈</em></p></div></li>
-      <li class="rv"><time>2026. 11. 26.~28.</time><div><h3>제48회 수련회</h3><p>평창 한화리조트, 800여 명. 11개 연회 깃발 입장, 8개 선교기관 후원.</p></div><figure><img src="img/r48.webp" alt="제48회 수련회 무대, 대형 화면에 두 손을 든 박재혁 대회장과 양옆의 연회 깃발" loading="lazy"><figcaption>뉴스엠 2026. 11. 26.</figcaption></figure></li>
+      <li class="rv"><time>2026. 11. 26.~28.</time><div><h3>제48회 수련회</h3><p>평창 한화리조트, 800여 명. 11개 연회 깃발 입장, 8개 선교기관 후원.</p></div></li>
     </ol>
     <p class="src">출처: 기독교대한감리회 행사갤러리(2017. 6., 2025. 5., 2026. 2., 2026. 11. 게시), CTS뉴스 2019. 6., 2022. 12., 유튜브 ‘제42회 남선교회 전국 평신도 온라인 동계 수련회’ 설명, 남선교회전국연합회 제34회기 사업보고 영상(씨뿌리는사람들 채널, 2022. 12.), 총회 회의자료집(2024), 웨슬리안타임즈 2024. 2. 9., 2026. 3. 24., 2026. 11. 27. 2017년 총회의 날짜와 장소는 현수막 글씨가 작아 연합회 확인 후 적습니다.</p>
   </div>
@@ -282,10 +280,6 @@
       <p class="lt">제48회 수련회에서 후원금을 받은 여덟 곳</p>
       <ul><li>군선교회</li><li>교회학교전국연합회</li><li>청장년선교회전국연합회</li><li>교정선교회</li><li>국제의료선교센터</li><li>사단법인 미래클</li><li>군교역자협의회</li><li>평신도전문인선교회</li></ul>
     </div>
-    <div class="work-photos">
-      <figure class="rv"><img src="img/gift.webp" alt="제48회 수련회 선교비 전달식에서 후원금 봉투를 건네는 장면" loading="lazy"><figcaption><b>선교비 전달</b>제48회 수련회 셋째 날 · 2026. 11. · 웨슬리안타임즈</figcaption></figure>
-      <figure class="rv d1"><img src="img/army.webp" alt="제84기 군종목사 파송식을 마치고 함께 선 참석자들" loading="lazy"><figcaption><b>군선교</b>박재혁 회장은 “이등병과 같은 낮은 자세로 현장에서 승리하라”고 당부했습니다. · 2026. 3. 23. 신내교회 · 웨슬리안타임즈</figcaption></figure>
-    </div>
     <p class="src">출처: 감리회 본부 연회 보고서(2026, 네이버 블로그 게재본), 총회 회의자료집(2024), 웨슬리안타임즈 2026. 2. 10., 2026. 3. 24., 2026. 11. 27., 한국기독저널 2026. 11. 27. 기관 이름은 기사 표기를 따랐습니다(‘미래클’과 ‘미라클’ 표기가 기사마다 다름).</p>
   </div>
 </section>
@@ -295,39 +289,37 @@
   <div class="wrap">
     <p class="kicker rv">영상으로 남은 회기</p>
     <h2 class="h2 rv d1">목소리로 듣는 연합회</h2>
-    <p class="lead rv d2">연합회의 큰 장면은 CTS뉴스 보도와 실황 중계로 일부 남아 있습니다. 누르면 이 페이지 안에서 재생됩니다.</p>
+    <p class="lead rv d2">연합회의 큰 장면은 CTS뉴스 보도와 실황 중계로 일부 남아 있습니다. 방송 자막이 박힌 첫 화면 대신 회차만 적은 표지로 묶었습니다. 누르면 이 페이지 안에서 재생됩니다.</p>
     <div class="vids">
       <div class="rv">
-        <div class="yt" data-yt="T29BI3unrPo" role="button" tabindex="0" aria-label="제47회 전국 평신도 영성수련회 CTS뉴스 재생"><img src="img/v_T29BI3unrPo.webp" alt="CTS뉴스 제47회 전국 평신도 영성수련회 보도 영상 첫 화면" loading="lazy"></div>
+        <div class="yt tc" data-yt="T29BI3unrPo" role="button" tabindex="0" aria-label="제47회 전국 평신도 영성수련회 CTS뉴스 재생"><span class="tc-pen" aria-hidden="true"></span><span class="tc-no">제47회</span><span class="tc-t">전국 평신도 영성수련회</span><span class="tc-m">CTS뉴스 보도 · 2025. 12.</span></div>
         <div class="vmeta"><b>제47회 전국 평신도 영성수련회</b><span>2025. 12. · CTS뉴스 · 박재혁 대회장 인터뷰</span></div>
       </div>
       <div class="side">
         <div class="rv d1"><div class="yt" data-yt="gfAXRDucBc8" role="button" tabindex="0" aria-label="제48회 수련회 첫째 날 실황 재생"><img src="img/stage48.webp" alt="제48회 수련회 개회예배 무대" loading="lazy"></div><div class="vmeta"><b>제48회 수련회 첫째 날 실황</b><span>2026. 11. 26. · 헵시바멀티미디어 · 약 4시간</span></div></div>
-        <div class="rv d2"><div class="yt" data-yt="mu4bGh8Lxao" role="button" tabindex="0" aria-label="제34회기 사업보고 영상 재생"><img src="img/v_mu4bGh8Lxao.webp" alt="남선교회전국연합회 제34회기 사업보고 영상 첫 화면" loading="lazy"></div><div class="vmeta"><b>제34회기(2021~2022) 사업보고</b><span>2022. 12. · 남선교회전국연합회 제작</span></div></div>
+        <div class="rv d2"><div class="yt tc" data-yt="mu4bGh8Lxao" role="button" tabindex="0" aria-label="제34회기 사업보고 영상 재생"><span class="tc-pen" aria-hidden="true"></span><span class="tc-no">제34회기</span><span class="tc-t">사업보고</span><span class="tc-m">연합회 제작 · 2022. 12.</span></div><div class="vmeta"><b>제34회기(2021~2022) 사업보고</b><span>2022. 12. · 남선교회전국연합회 제작</span></div></div>
       </div>
     </div>
     <div class="vids three">
-      <div class="rv"><div class="yt" data-yt="KHulbg0ZZE4" role="button" tabindex="0" aria-label="제44회 수련회 CTS뉴스 재생"><img src="img/v_KHulbg0ZZE4.webp" alt="CTS뉴스 제44회 전국평신도 영성수련회 보도 첫 화면" loading="lazy"></div><div class="vmeta"><b>제44회 전국평신도 영성수련회</b><span>2022. 12. · CTS뉴스</span></div></div>
-      <div class="rv d1"><div class="yt" data-yt="B4vMbndVtGs" role="button" tabindex="0" aria-label="제33대 회장 이취임예배 CTS뉴스 재생"><img src="img/v_B4vMbndVtGs.webp" alt="CTS뉴스 남선교회전국연합회 회장 이·취임예배 보도 첫 화면" loading="lazy"></div><div class="vmeta"><b>제33대 회장 이·취임예배</b><span>2019. 6. · CTS뉴스</span></div></div>
-      <div class="rv d2"><div class="yt" data-yt="MmQ3LHv04GQ" role="button" tabindex="0" aria-label="제42회 온라인 수련회 초대 영상 재생"><img src="img/v_MmQ3LHv04GQ.webp" alt="제42회 전국 평신도 온라인 동계수련회 안내 화면" loading="lazy"></div><div class="vmeta"><b>제42회 온라인 수련회 초대</b><span>2021. 1. · 라파비아</span></div></div>
+      <div class="rv"><div class="yt tc" data-yt="KHulbg0ZZE4" role="button" tabindex="0" aria-label="제44회 수련회 CTS뉴스 재생"><span class="tc-pen" aria-hidden="true"></span><span class="tc-no">제44회</span><span class="tc-t">전국평신도 영성수련회</span><span class="tc-m">CTS뉴스 보도 · 2022. 12.</span></div><div class="vmeta"><b>제44회 전국평신도 영성수련회</b><span>2022. 12. · CTS뉴스</span></div></div>
+      <div class="rv d1"><div class="yt tc" data-yt="B4vMbndVtGs" role="button" tabindex="0" aria-label="제33대 회장 이취임예배 CTS뉴스 재생"><span class="tc-pen" aria-hidden="true"></span><span class="tc-no">제33대</span><span class="tc-t">회장 이·취임예배</span><span class="tc-m">CTS뉴스 보도 · 2019. 6.</span></div><div class="vmeta"><b>제33대 회장 이·취임예배</b><span>2019. 6. · CTS뉴스</span></div></div>
+      <div class="rv d2"><div class="yt tc" data-yt="MmQ3LHv04GQ" role="button" tabindex="0" aria-label="제42회 온라인 수련회 초대 영상 재생"><span class="tc-pen" aria-hidden="true"></span><span class="tc-no">제42회</span><span class="tc-t">온라인 동계수련회 초대</span><span class="tc-m">라파비아 · 2021. 1.</span></div><div class="vmeta"><b>제42회 온라인 수련회 초대</b><span>2021. 1. · 라파비아</span></div></div>
     </div>
     <p class="src" style="margin-top:36px">회원 인터뷰와 역대 회장의 증언은 아직 영상으로 정리된 것이 없습니다. 연합회가 동의하면 제37대 이·취임 전후로 역대 회장 몇 분의 목소리를 담아 이 자리에 더할 수 있습니다.</p>
   </div>
 </section>
 
-<!-- QUIZ -->
-<section class="sec quizsec" id="quiz">
+<!-- PAIRS -->
+<section class="sec pairsec" id="quiz">
   <div class="wrap">
-    <p class="kicker rv">다섯 문제</p>
-    <h2 class="h2 rv d1">아들과 손자에게<br>건네는 다섯 문제</h2>
-    <p class="lead rv d2">남선교회 모임이나 청장년선교회와 함께 풀어 보도록 만든 문제입니다. 답은 모두 이 페이지 안에 있습니다.</p>
-    <div class="quiz rv" id="quiz9">
-      <div class="qhead"><span id="qNo">1 / 5</span><span id="qScore"></span></div>
-      <p class="qq" id="qQ"></p>
-      <div class="qa" id="qA"></div>
-      <p class="qe" id="qE" aria-live="polite"></p>
-      <button class="qn" id="qNext" type="button" hidden>다음 문제</button>
+    <p class="kicker rv">회기의 말씀 짝 맞추기</p>
+    <h2 class="h2 rv d1">회기마다 걸린 말씀,<br>누구의 회기였을까요</h2>
+    <p class="lead rv d2">회장이 바뀔 때마다 연합회는 새 주제를 걸었습니다. 오른쪽 말씀을 하나 고른 뒤, 그 말씀이 걸렸던 회기를 왼쪽에서 누르세요. 청장년선교회나 아들 세대와 함께 풀도록 만든 놀이입니다. 답은 역대 회장 명패에 있습니다.</p>
+    <div class="pairs rv" id="pairs">
+      <ol class="p-slots" id="pSlots" aria-label="회기"></ol>
+      <ul class="p-cards" id="pCards" aria-label="회기 주제 말씀"></ul>
     </div>
+    <p class="p-msg" id="pMsg" aria-live="polite">말씀 카드를 먼저 고르세요.</p>
   </div>
 </section>
 
@@ -338,10 +330,10 @@
     <h2 class="h2 rv d1">기사 몇 줄로만 남은 장면들</h2>
     <p class="lead rv d2">연합회의 큰 장면은 대부분 교계 기사 사진 몇 장으로만 남아 있습니다. 영상으로 남기면 11개 연회와 212개 지방연합회가 함께 볼 수 있습니다.</p>
     <ul class="scenes">
-      <li class="rv"><img src="img/sc_flag.webp" alt="제48회 수련회 개회예배에서 연회 깃발을 들고 입장하는 회장단" loading="lazy"><b>깃발 입장</b><span>11개 연회 회장·총무단이 깃발을 앞세워 들어오는 개회예배</span><small>2026. 11. 26. · 뉴스엠</small></li>
-      <li class="rv d1"><img src="img/sc_prayer.webp" alt="제48회 수련회에서 손을 들고 기도하는 참석자들" loading="lazy"><b>365일 기도</b><span>900여 명의 임원이 이어 온 릴레이 기도와 수련회의 통성 기도</span><small>2026. 11. · 웨슬리안타임즈</small></li>
-      <li class="rv d2"><img src="img/sc_banner.webp" alt="제36차 정기총회에서 연합회기를 흔드는 박재혁 장로" loading="lazy"><b>회장 이·취임</b><span>연합회기를 넘겨받는 순간. 2027년 정기총회와 제37대 회장 취임</span><small>2025. 3. 28. 광림교회 · 웨슬리안타임즈</small></li>
-      <li class="rv d3"><img src="img/sc_group.webp" alt="제48회 수련회 개회예배 뒤 기념 촬영" loading="lazy"><b>제50회</b><span>제50회 수련회와 ‘남선교회’ 이름 50년(2028)</span><small>제48회 기념 촬영 · 뉴스엠</small></li>
+      <li class="rv"><em>11</em><b>깃발 입장</b><span>11개 연회 회장·총무단이 깃발을 앞세워 들어오는 개회예배</span><small>제48회 개회예배 · 2026. 11. 26.</small></li>
+      <li class="rv d1"><em>365</em><b>릴레이 기도</b><span>900여 명의 임원이 이어 온 한 해의 기도와 수련회의 통성 기도</span><small>웨슬리안타임즈 보도 기준</small></li>
+      <li class="rv d2"><em>37</em><b>회장 이·취임</b><span>연합회기를 넘겨받는 순간. 2027년 정기총회와 제37대 회장 취임</span><small>2025년은 3. 28. 총회, 5. 19. 이·취임</small></li>
+      <li class="rv d3"><em>50</em><b>제50회와 이름 50년</b><span>제50회 수련회와 ‘남선교회’라는 이름이 붙은 지 50년(2028)</span><small>시기는 연합회 계획으로 확정</small></li>
     </ul>
   </div>
 </section>
@@ -365,7 +357,6 @@
 
 <!-- EPILOGUE -->
 <section class="epi" id="epilogue" aria-label="깃발을 드는 손">
-  <div class="photo"><img src="img/epi.webp" alt="" aria-hidden="true" loading="lazy"></div>
   <div class="wrap">
     <div class="epi-flags" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <h2 class="rv d1">깃발을 드는 손은 바뀌어도</h2>
@@ -375,36 +366,21 @@
 </section>
 </main>
 
-<footer>
+<footer class="colophon">
   <div class="wrap">
-    <p class="draft-note">이 페이지는 CTS가 기독교대한감리회 남선교회전국연합회에 제안하는 기록 페이지 시안입니다. 교단 자료, 교계 기사, 공개 영상으로 구성했으며 연합회의 사실 확인과 사진 사용 허락을 받기 전입니다. 회차·연도·숫자는 연합회 확인 후 바로잡습니다.</p>
-    <div class="grid">
-      <div>
-        <h4>주요 출처</h4>
-        <ul>
-          <li><a href="https://kmc.or.kr/about-kmc/history-of-kmc" target="_blank" rel="noopener">기독교대한감리회 · 감리교회사</a></li>
-          <li><a href="https://kmc.or.kr/combination-resources/gyoriwa-jangjeong/gyoriwa-jangjeong-2025?mode=detail&amp;pid=195598" target="_blank" rel="noopener">『교리와 장정』 2025 역사편</a></li>
-          <li><a href="https://kmc.or.kr/attachment/8007/download" target="_blank" rel="noopener">제36회 총회 회의자료집(2024) 자치단체 보고</a></li>
-          <li><a href="https://kmc.or.kr/head-quater-kmc/%ed%96%89%ec%82%ac%ea%b0%a4%eb%9f%ac%eb%a6%ac?mode=detail&amp;pid=197858" target="_blank" rel="noopener">감리회 행사갤러리 · 제48회 수련회</a></li>
-          <li><a href="https://www.youtube.com/watch?v=gfAXRDucBc8" target="_blank" rel="noopener">제48회 수련회 첫째 날 실황(역대회장 화면)</a></li>
-          <li><a href="https://www.kmcdaily.com/news/articleView.html?idxno=14088" target="_blank" rel="noopener">웨슬리안타임즈 2026. 11. 19. 박재혁 회장 인터뷰</a></li>
-          <li><a href="https://www.kmcdaily.com/news/articleView.html?idxno=14143" target="_blank" rel="noopener">웨슬리안타임즈 2026. 11. 27. 제48회 수련회</a></li>
-          <li><a href="https://www.kmcdaily.com/news/articleView.html?idxno=10751" target="_blank" rel="noopener">웨슬리안타임즈 2025. 5. 21. 회장 이·취임식</a></li>
-          <li><a href="https://www.christian-journal.com/news/articleView.html?idxno=11948" target="_blank" rel="noopener">한국기독저널 2026. 11. 27. 제48회 수련회</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>사진과 영상</h4>
-        <p>첫 화면·설교·기념 촬영·평가회·2017 총회·2025 이·취임 사진은 기독교대한감리회 행사갤러리, 회장·총회·사업 사진은 웨슬리안타임즈, 깃발·무대 사진은 뉴스엠과 한국기독저널(사진 기독교대한감리회) 게재본입니다. 무대·객석 화면은 헵시바멀티미디어 실황 영상에서 옮겼습니다. 회원 얼굴이 크게 나오는 사진은 쓰지 않았습니다. 공개 전 원본으로 바꾸거나 저작권자의 허락을 받습니다.</p>
-        <p style="margin-top:14px">제안 · CTS 콘텐츠지원국</p>
-      </div>
-    </div>
+    <p class="co-mark"><span class="pennant" aria-hidden="true"></span>남선교회전국연합회 회기 기록 · 판권</p>
+    <dl class="co">
+      <div><dt>엮은 곳</dt><dd>CTS 콘텐츠지원국이 기독교대한감리회 남선교회전국연합회에 드리는 기록 페이지 시안</dd></div>
+      <div><dt>상태</dt><dd>연합회의 사실 확인과 사진 사용 허락 전입니다. 회차·연도·숫자는 연합회 확인 후 바로잡습니다. 검색에 노출되지 않습니다.</dd></div>
+      <div><dt>자료</dt><dd><a href="https://kmc.or.kr/about-kmc/history-of-kmc" target="_blank" rel="noopener">감리교회사</a> · <a href="https://kmc.or.kr/combination-resources/gyoriwa-jangjeong/gyoriwa-jangjeong-2025?mode=detail&amp;pid=195598" target="_blank" rel="noopener">『교리와 장정』 2025 역사편</a> · <a href="https://kmc.or.kr/attachment/8007/download" target="_blank" rel="noopener">제36회 총회 회의자료집(2024)</a> · <a href="https://kmc.or.kr/head-quater-kmc/%ed%96%89%ec%82%ac%ea%b0%a4%eb%9f%ac%eb%a6%ac?mode=detail&amp;pid=197858" target="_blank" rel="noopener">감리회 행사갤러리</a> · <a href="https://www.youtube.com/watch?v=gfAXRDucBc8" target="_blank" rel="noopener">제48회 첫째 날 실황</a> · 웨슬리안타임즈 <a href="https://www.kmcdaily.com/news/articleView.html?idxno=14088" target="_blank" rel="noopener">2026. 11. 19.</a>, <a href="https://www.kmcdaily.com/news/articleView.html?idxno=14143" target="_blank" rel="noopener">11. 27.</a>, <a href="https://www.kmcdaily.com/news/articleView.html?idxno=10751" target="_blank" rel="noopener">2025. 5. 21.</a> · <a href="https://www.christian-journal.com/news/articleView.html?idxno=11948" target="_blank" rel="noopener">한국기독저널 2026. 11. 27.</a></dd></div>
+      <div><dt>사진</dt><dd>첫 화면·설교·기념 촬영·평가회·2017 총회·2025 이·취임은 기독교대한감리회 행사갤러리, 깃발 앞 임원단은 한국기독저널(사진 기독교대한감리회), 무대·입장·개회선언 장면은 헵시바멀티미디어 실황 영상에서 옮겼습니다. 언론사 표시가 찍힌 사진은 쓰지 않았고, 회원 얼굴이 크게 나오는 사진도 쓰지 않았습니다.</dd></div>
+    </dl>
   </div>
 </footer>
 <script src="js/main.js?v=1"></script>
 <script>
 (()=>{
-const R={42:['2021. 1. 19. · 온라인(꽃재교회 중계)','코로나19로 처음 온라인으로 열었습니다. 주제는 ‘사랑으로 화합하여 선교에 앞장서는 남선교회’(엡 5:2). 오전 9시부터 오후 5시까지 유튜브로 생중계했습니다.','유튜브 실황 설명(윤문근), 초대 영상(라파비아)'],
+const R={42:['2021. 1. 19. · 온라인(꽃재교회 중계)','코로나19로 온라인으로 열었습니다. 주제는 ‘사랑으로 화합하여 선교에 앞장서는 남선교회’(엡 5:2). 오전 9시부터 오후 5시까지 유튜브로 생중계했습니다.','유튜브 실황 설명(윤문근), 초대 영상(라파비아)'],
 44:['2022. 12. 5.~7. · 평창 한화리조트','주제 ‘의와 진리의 거룩함으로’(엡 4:24). 대회장 유관수 장로가 “기도와 말씀을 통해 심령이 거듭나는 수련회”를 당부했고, 이철 감독회장이 설교했습니다.','CTS뉴스 2022. 12.'],
 45:['2024. 1. 29.~31. · 평창 한화리조트','주제 ‘다시 회개하여 세상의 빛으로 나아가는 평신도’(마 5:14). 총회 보고서는 1,500명이 참석했다고 적습니다. 수련회 책자 1,200부를 만들었습니다.','총회 회의자료집(2024), 웨슬리안타임즈 2024. 2. 9.'],
 46:['2024. 12. 2.~4. · 평창 한화리조트','같은 해 1월의 제45회에 이어 12월에 열렸습니다. 날짜는 2024년 10월 총회 보고서의 ‘예정’ 표기를 따랐습니다.','총회 회의자료집(2024)'],
@@ -414,16 +390,13 @@ const r=document.getElementById('retreatTicks'),no=document.getElementById('rpNo
 function show(n){const d=R[n];no.textContent='제'+n+'회';if(d){wh.textContent=d[0];tx.textContent=d[1];sr.textContent='출처: '+d[2];}else if(n>48){wh.textContent=n===50?'제50회 · 시기 미정':'제49회 · 2027년 예정';tx.textContent='다음 회차입니다. 날짜와 장소는 연합회 발표 후 이 칸에 적습니다.';sr.textContent='';}else{wh.textContent='연도·장소 확인 중';tx.textContent='이 회차의 기록은 아직 공개 자료에서 찾지 못했습니다. 연합회의 수련회 책자와 사진으로 채울 자리입니다.';sr.textContent='';}
 r.querySelectorAll('button').forEach(b=>b.classList.toggle('cur',+b.dataset.n===n));}
 if(r){for(let i=1;i<=50;i++){const s=document.createElement('button');s.type='button';s.dataset.n=i;s.setAttribute('aria-label','제'+i+'회');if(R[i])s.className='k';if(i>48)s.className='f';if(i===50)s.className='f fifty';s.addEventListener('click',()=>show(i));r.appendChild(s);}show(48);}
-const d=document.getElementById('prayerDots');if(d){for(let i=0;i<365;i++){d.appendChild(document.createElement('i'));}}
-const Q=[['1978년 감리교회의 ‘장년회’는 어떤 이름으로 바뀌었을까요?',['남선교회','청장년선교회','평신도회'],0,'1978년 10월 제13회 합동총회에서 ‘남선교회’가 되었습니다.'],
-['남선교회의 뿌리로 꼽히는 엡웟청년회는 언제 창설됐을까요?',['1897년','1930년','1978년'],0,'1897년 서울·인천·평양에서 창설됐습니다.'],
-['제48회 수련회에서 종이컵 대신 쓴 것은 무엇일까요?',['텀블러','유리컵','일회용 컵'],0,'참석자에게 텀블러를 나눠 ‘종이컵 없는 수련회’로 치렀습니다.'],
-['제48회 수련회를 앞두고 임원들이 이어 간 기도는?',['365일 릴레이 기도','40일 특별새벽기도','100일 작정기도'],0,'전국 900여 명의 임원이 365일 릴레이 기도로 준비했습니다.'],
-['남선교회전국연합회를 이루는 연회연합회는 몇 곳일까요?',['11곳','9곳','13곳'],0,'11개 연회연합회입니다. 개회예배 때 11개의 깃발이 함께 입장했습니다.']];
-let qi=0,sc=0;const qQ=document.getElementById('qQ'),qA=document.getElementById('qA'),qE=document.getElementById('qE'),qN=document.getElementById('qNext'),qNo=document.getElementById('qNo'),qS=document.getElementById('qScore');
-function q(){if(!qQ)return;const it=Q[qi];qNo.textContent=(qi+1)+' / '+Q.length;qQ.textContent=it[0];qE.textContent='';qN.hidden=true;qA.innerHTML='';
-const order=[0,1,2].sort(()=>Math.random()-.5);order.forEach(k=>{const b=document.createElement('button');b.type='button';b.textContent=it[1][k];b.addEventListener('click',()=>{if(qA.dataset.done)return;qA.dataset.done=1;const ok=k===it[2];if(ok)sc++;b.classList.add(ok?'ok':'no');qA.querySelectorAll('button').forEach(x=>{if(x.textContent===it[1][it[2]])x.classList.add('ok');});qE.textContent=(ok?'맞습니다. ':'정답은 ‘'+it[1][it[2]]+'’입니다. ')+it[3];qS.textContent='맞힌 문제 '+sc;qN.hidden=false;qN.textContent=qi<Q.length-1?'다음 문제':'처음부터 다시';});qA.appendChild(b);});delete qA.dataset.done;}
-if(qN){qN.addEventListener('click',()=>{if(qi<Q.length-1){qi++;}else{qi=0;sc=0;qS.textContent='';}q();});q();}
+const rp=document.getElementById('relayRope');if(rp){for(let i=0;i<52;i++){rp.appendChild(document.createElement('i'));}}
+const P=[[33,'유재성','2019~2021','사랑하며 화합하는 연합회',''],[34,'유관수','2021~2023','의와 진리의 거룩함으로','엡 4:24'],[35,'오수철','2023~2025','다시 회개하여 세상의 빛으로','마 5:14'],[36,'박재혁','2025~','일어나 빛을 발하는 남선교회','사 60:1']];
+const ps=document.getElementById('pSlots'),pc=document.getElementById('pCards'),pm=document.getElementById('pMsg');let pick=null,done=0;
+if(ps&&pc){P.forEach(p=>{const li=document.createElement('li');const b=document.createElement('button');b.type='button';b.dataset.n=p[0];b.innerHTML='<span>제'+p[0]+'대</span><b>'+p[1]+'</b><em>'+p[2]+'</em><i>?</i>';li.appendChild(b);ps.appendChild(li);
+b.addEventListener('click',()=>{if(b.classList.contains('ok'))return;if(pick===null){pm.textContent='말씀 카드를 먼저 고르세요.';return;}const c=pc.querySelector('button.sel');if(+pick===p[0]){b.classList.add('ok');b.querySelector('i').textContent=p[3]+(p[4]?' · '+p[4]:'');c.classList.remove('sel');c.classList.add('used');c.disabled=true;pick=null;done++;pm.textContent=done<P.length?'맞습니다. 제'+p[0]+'대 '+p[1]+' 회장의 회기 주제입니다.':'네 회기의 말씀을 모두 찾았습니다. 다음 칸은 2027년 제37대가 걸 말씀으로 채워집니다.';}else{b.classList.add('no');setTimeout(()=>b.classList.remove('no'),700);pm.textContent='그 회기의 말씀이 아닙니다. 회장의 임기 연도를 떠올려 보세요.';}});});
+const li=document.createElement('li');li.className='p-next';li.innerHTML='<span>제37대</span><b>2027</b><em>새 회기의 말씀</em>';ps.appendChild(li);
+P.map(p=>p).sort(()=>Math.random()-.5).forEach(p=>{const li=document.createElement('li');const b=document.createElement('button');b.type='button';b.innerHTML=p[3]+(p[4]?'<small>'+p[4]+'</small>':'');b.addEventListener('click',()=>{if(b.disabled)return;pc.querySelectorAll('button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');pick=p[0];pm.textContent='이제 이 말씀이 걸렸던 회기를 왼쪽에서 누르세요.';});li.appendChild(b);pc.appendChild(li);});}
 })();
 </script>
 </body>
