@@ -399,5 +399,7 @@ const li=document.createElement('li');li.className='p-next';li.innerHTML='<span>
 P.map(p=>p).sort(()=>Math.random()-.5).forEach(p=>{const li=document.createElement('li');const b=document.createElement('button');b.type='button';b.innerHTML=p[3]+(p[4]?'<small>'+p[4]+'</small>':'');b.addEventListener('click',()=>{if(b.disabled)return;pc.querySelectorAll('button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');pick=p[0];pm.textContent='이제 이 말씀이 걸렸던 회기를 왼쪽에서 누르세요.';});li.appendChild(b);pc.appendChild(li);});}
 })();
 </script>
+<!-- 본관으로 돌아가는 길 · 2026-12-26 -->
+<nav class="ch-home" aria-label="신앙의 유산 기록관" style="position:relative;z-index:1;margin:0;background:#131210;color:#B3AA99;font-size:15px;line-height:1.6;letter-spacing:0;text-align:left;word-break:keep-all"><div style="max-width:1200px;margin:0 auto;padding:12px 24px;display:flex;flex-wrap:wrap;gap:0 24px;align-items:center"><span style="padding:6px 0;color:#B3AA99">CTS 신앙의 유산 · 한국교회 기록관</span><a href="https://churchhistory.kr/" style="color:#F1ECE1;text-decoration:underline;text-underline-offset:4px;display:inline-block;padding:10px 0">기록관 첫 화면</a><a href="https://churchhistory.kr/#rooms" style="color:#F1ECE1;text-decoration:underline;text-underline-offset:4px;display:inline-block;padding:10px 0">다른 기록실 보기</a></div></nav>
 </body>
 </html>
